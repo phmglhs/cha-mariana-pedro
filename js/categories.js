@@ -63,6 +63,7 @@
     "jarra-de-vidro": "Mesa & Bar",
     "jarra-de-vidro-2": "Mesa & Bar",
     "aparelho-de-jantar-30-pecas": "Mesa & Bar",
+    "aparelho-de-jantar-brownie": "Mesa & Bar",
     "jogo-de-talheres": "Mesa & Bar",
     "queijeira": "Mesa & Bar",
     "kit-17-potes-hermeticos": "Organização",
