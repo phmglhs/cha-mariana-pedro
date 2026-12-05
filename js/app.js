@@ -274,6 +274,22 @@
     return a.index - b.index;
   }
 
+  function isPurchased(gift) {
+    return !!(gift && gift.purchased);
+  }
+
+  /* Depois de qualquer filtro ou ordenação, os já presenteados ficam no fim,
+     na mesma ordem relativa que o sort acabou de aplicar. */
+  function partitionPurchasedLast(gifts) {
+    const available = [];
+    const purchased = [];
+    (gifts || []).forEach((gift) => {
+      if (isPurchased(gift)) purchased.push(gift);
+      else available.push(gift);
+    });
+    return available.concat(purchased);
+  }
+
   function sortedGifts(gifts, mode) {
     const list = gifts.map((gift, index) => ({ gift, index }));
     if (mode === "menor" || mode === "maior") {
@@ -295,7 +311,7 @@
         return comparePriceThenIndex(a, b, 1);
       });
     }
-    return list.map((item) => item.gift);
+    return partitionPurchasedLast(list.map((item) => item.gift));
   }
 
   function syncSortButtons() {
